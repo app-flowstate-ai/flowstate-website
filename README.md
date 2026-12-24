@@ -32,4 +32,18 @@ Cloudflare Pages Function that forwards signups to EmailOctopus server-side.
 - `assets/og-image.png` — a real Open Graph share image (referenced in
   `index.html`'s meta tags but not yet created). Without it, links shared on
   social/Discord/TikTok won't show a preview image.
-- Real Privacy and Contact destinations (footer links are placeholders).
+- Real Mac and Windows installers. Download buttons on the home page are
+  labeled coming soon until those files are published.
+
+## Pages
+
+Cloudflare Pages serves directory indexes, so these routes work without
+`.html`:
+
+- `/` — home, waitlist, and download placeholders
+- `/privacy` — privacy policy
+- `/delete-account` — account deletion help
+- `/support` — support and contact
+
+Footer links on every page point to Privacy Policy, Delete account, and
+Support. Privacy and support requests go to `app.flowstate.ai@gmail.com`.
