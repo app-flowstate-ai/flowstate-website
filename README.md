@@ -32,15 +32,15 @@ Cloudflare Pages Function that forwards signups to EmailOctopus server-side.
 - `assets/og-image.png` — a real Open Graph share image (referenced in
   `index.html`'s meta tags but not yet created). Without it, links shared on
   social/Discord/TikTok won't show a preview image.
-- Real Mac and Windows installers. Download buttons on the home page are
-  labeled coming soon until those files are published.
+- Real Mac and Windows installers. The homepage waitlist is the only signup
+  path until those files are published.
 
 ## Pages
 
 Cloudflare Pages serves directory indexes, so these routes work without
 `.html`:
 
-- `/` — home, waitlist, and download placeholders
+- `/` — home, product preview, and waitlist
 - `/privacy` — privacy policy
 - `/delete-account` — account deletion help
 - `/support` — support and contact

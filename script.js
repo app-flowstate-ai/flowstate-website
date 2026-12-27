@@ -61,6 +61,47 @@ function setupWaitlistForm(formId, buttonId, microcopyId) {
 setupWaitlistForm('waitlistForm', 'submitBtn', 'formMicrocopy')
 setupWaitlistForm('waitlistFormAlt', 'submitBtnAlt', 'formMicrocopyAlt')
 
+// Keep showcase clips muted; pause them when the visitor prefers reduced motion.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+document.querySelectorAll('video').forEach((video) => {
+  video.muted = true
+  video.defaultMuted = true
+  const startAt = Number(video.dataset.start || 0)
+  const jumpToStart = () => {
+    if (startAt > 0 && !video.seeking && video.currentTime < 0.35) {
+      video.currentTime = startAt
+    }
+  }
+  const tryPlay = () => {
+    if (reduceMotion) return
+    jumpToStart()
+    video.play().catch(() => {})
+  }
+  video.addEventListener('loadedmetadata', tryPlay)
+  video.addEventListener('timeupdate', jumpToStart)
+  if (video.readyState >= 1) tryPlay()
+  if (reduceMotion) {
+    video.removeAttribute('autoplay')
+    video.pause()
+  }
+})
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target
+        if (entry.isIntersecting) {
+          video.play().catch(() => {})
+        }
+      })
+    },
+    { threshold: 0.25 }
+  )
+  document.querySelectorAll('video').forEach((video) => videoObserver.observe(video))
+}
+
 // ============ Scroll reveal ============
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
