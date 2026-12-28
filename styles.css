@@ -225,9 +225,10 @@ a { color: inherit; text-decoration: none; }
   margin: 3rem auto 0;
 }
 
-/* Desktop window frames */
+/* Desktop window frames — match the real macOS Flowstate chrome */
 .app-window {
-  background: var(--ink-soft);
+  --app-crop-top: 32;
+  background: #170B13;
   border: 1px solid var(--cream-hair);
   border-radius: 18px;
   overflow: hidden;
@@ -237,37 +238,42 @@ a { color: inherit; text-decoration: none; }
 .app-window-bar {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.7rem 0.9rem;
-  background: #1d0e18;
-  border-bottom: 1px solid var(--cream-hair);
+  gap: 0.45rem;
+  padding: 0.62rem 0.9rem;
+  background: #170B13;
 }
 
-.app-window-bar span {
-  width: 9px;
-  height: 9px;
+.app-window-bar .traffic {
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: rgba(243, 229, 216, 0.22);
+  flex: 0 0 auto;
 }
 
-.app-window-bar span:nth-child(1) { background: #CE6C81; }
-.app-window-bar span:nth-child(2) { background: #FFCFA2; }
-.app-window-bar span:nth-child(3) { background: #8fbf8a; }
+.traffic-close { background: #FF5F57; }
+.traffic-min { background: #FEBC2E; }
+.traffic-max { background: #28C840; }
 
-.app-window-bar em {
-  margin-left: 0.45rem;
-  font-style: normal;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: rgba(243, 229, 216, 0.45);
+.app-window-mark {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.app-window-screen {
+  overflow: hidden;
+  background: #170B13;
+  aspect-ratio: 1280 / 768;
 }
 
 .app-window video {
   width: 100%;
   height: auto;
   aspect-ratio: 1280 / 800;
-  object-fit: cover;
-  background: var(--ink);
+  /* Hide the Windows-style logo strip; percentage margin tracks width. */
+  margin-top: calc(var(--app-crop-top) / -1280 * 100%);
+  background: #170B13;
 }
 
 /* Wave signature */
