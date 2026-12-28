@@ -262,11 +262,13 @@ a { color: inherit; text-decoration: none; }
 }
 
 .app-window-screen {
+  position: relative;
   overflow: hidden;
   background: #170B13;
   aspect-ratio: 1280 / 768;
 }
 
+.app-window-poster,
 .app-window video {
   width: 100%;
   height: auto;
@@ -274,6 +276,23 @@ a { color: inherit; text-decoration: none; }
   /* Hide the Windows-style logo strip; percentage margin tracks width. */
   margin-top: calc(var(--app-crop-top) / -1280 * 100%);
   background: #170B13;
+}
+
+.app-window-poster {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+}
+
+.app-window video {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+}
+
+.app-window video.is-ready {
+  opacity: 1;
 }
 
 /* Wave signature */

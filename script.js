@@ -67,19 +67,14 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 document.querySelectorAll('video').forEach((video) => {
   video.muted = true
   video.defaultMuted = true
-  const startAt = Number(video.dataset.start || 0)
-  const jumpToStart = () => {
-    if (startAt > 0 && !video.seeking && video.currentTime < 0.35) {
-      video.currentTime = startAt
-    }
-  }
+  const reveal = () => video.classList.add('is-ready')
+  video.addEventListener('playing', reveal)
+  video.addEventListener('loadeddata', reveal)
   const tryPlay = () => {
     if (reduceMotion) return
-    jumpToStart()
     video.play().catch(() => {})
   }
   video.addEventListener('loadedmetadata', tryPlay)
-  video.addEventListener('timeupdate', jumpToStart)
   if (video.readyState >= 1) tryPlay()
   if (reduceMotion) {
     video.removeAttribute('autoplay')
