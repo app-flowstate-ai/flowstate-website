@@ -42,8 +42,14 @@ Cloudflare Pages serves directory indexes, so these routes work without
 
 - `/` — home, product preview, and waitlist
 - `/privacy` — privacy policy
+- `/terms` — terms of service
 - `/delete-account` — account deletion help
 - `/support` — support and contact
+- `/tos` and `/legal` redirect to `/terms`
+- `/privacy-policy` redirects to `/privacy`
+- unknown paths return `404.html`
+- `/robots.txt` and `/sitemap.xml` are static files
 
-Footer links on every page point to Privacy Policy, Delete account, and
-Support. Privacy and support requests go to `app.flowstate.ai@gmail.com`.
+Footer links on every page point to Privacy Policy, Terms of Service, Delete
+account, and Support. Privacy and support requests go to
+`app.flowstate.ai@gmail.com`.
